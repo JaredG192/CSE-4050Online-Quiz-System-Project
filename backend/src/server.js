@@ -4,13 +4,16 @@ const bcrypt = require("bcrypt");
 require("dotenv").config();
 
 const pool = require("./config/database");
+const quizRoutes = require("./routes/quizRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5001;
 
+// Middleware must come after app is created
 app.use(cors());
 app.use(express.json());
 
+// Routes
 app.get("/api/health", (req, res) => {
   res.json({
     message: "Backend is running",
@@ -44,7 +47,9 @@ app.post("/api/login", async (req, res) => {
 
   try {
     const [rows] = await pool.execute(
-      "SELECT id, email, password_hash, role FROM users WHERE email = ? AND role = ?",
+      `SELECT id, email, password_hash, role
+       FROM users
+       WHERE email = ? AND role = ?`,
       [email, role]
     );
 
@@ -83,6 +88,9 @@ app.post("/api/login", async (req, res) => {
     });
   }
 });
+
+// Quiz routes
+app.use("/api/quizzes", quizRoutes);
 
 app.listen(PORT, () => {
   console.log(`Backend running at http://localhost:${PORT}`);
