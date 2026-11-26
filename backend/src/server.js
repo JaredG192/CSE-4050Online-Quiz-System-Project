@@ -139,6 +139,82 @@ app.post("/api/register", async (req, res) => {
   }
 });
 
+app.get("/api/attempts/student/:studentId", async (req, res) => {
+  const { studentId } = req.params;
+
+  try {
+    const [attempts] = await pool.execute(
+      `
+      SELECT
+        attempts.id,
+        attempts.quiz_id,
+        attempts.score,
+        COUNT(questions.id) AS total_questions,
+        attempts.submitted_at AS completed_at
+      FROM quiz_attempts AS attempts
+      JOIN questions
+        ON questions.quiz_id = attempts.quiz_id
+      WHERE attempts.student_id = ?
+      GROUP BY
+        attempts.id,
+        attempts.quiz_id,
+        attempts.score,
+        attempts.submitted_at
+      ORDER BY attempts.submitted_at DESC
+      `,
+      [studentId]
+    );
+
+    res.json(attempts);
+  } catch (error) {
+    console.error("Get student attempts error:", error);
+
+    res.status(500).json({
+      message: "Failed to retrieve student attempts.",
+    });
+  }
+});
+
+app.get("/api/attempts/quiz/:quizId", async (req, res) => {
+  const { quizId } = req.params;
+
+  try {
+    const [results] = await pool.execute(
+      `
+      SELECT
+        attempts.id,
+        attempts.quiz_id,
+        users.email AS student_email,
+        attempts.score,
+        COUNT(questions.id) AS total_questions,
+        attempts.submitted_at AS completed_at
+      FROM quiz_attempts AS attempts
+      JOIN users
+        ON users.id = attempts.student_id
+      JOIN questions
+        ON questions.quiz_id = attempts.quiz_id
+      WHERE attempts.quiz_id = ?
+      GROUP BY
+        attempts.id,
+        attempts.quiz_id,
+        users.email,
+        attempts.score,
+        attempts.submitted_at
+      ORDER BY attempts.submitted_at DESC
+      `,
+      [quizId]
+    );
+
+    res.json(results);
+  } catch (error) {
+    console.error("Get quiz results error:", error);
+
+    res.status(500).json({
+      message: "Failed to retrieve quiz results.",
+    });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Backend running at http://localhost:${PORT}`);
 });

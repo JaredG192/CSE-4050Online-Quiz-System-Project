@@ -123,38 +123,36 @@ form > button[type="button"] {
   position: relative;
   height: 50px;
   margin-top: 28px;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
+  width: 100%;
 }
 
 .login-buttons button {
-  align-self: auto;
-  margin-top: 0;
+  position: absolute;
+  top: 0;
+  margin: 0;
 }
 
 .login-buttons button[type="submit"] {
-  position: absolute;
-  left: 0;
-  top: 0;
-  border: 1px solid white;
-  background: transparent;
+  right: 0;
+  border: none;
+  background: #19a9d8;
+  color: white;
 }
 
 .login-buttons button[type="submit"]:hover {
-  background: white;
-  color: #34495a;
+  background: #128bb2;
 }
 
 .login-buttons .register-link {
-  margin: 0;
-  padding: 10px 20px;
-  border: none;
-  background: #19a9d8;
+  left: 0;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
 }
 
 .login-buttons .register-link:hover {
-  background: #128bb2;
+  background: white;
+  color: #34495a;
 }
 
 .login-page {
@@ -193,4 +191,543 @@ form > button[type="button"] {
 .registration-buttons button:first-child:hover {
   background: white;
   color: #34495a;
+}
+
+.registration-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  width: 100%;
+}
+
+.registration-buttons button {
+  margin: 0;
+}
+
+.registration-buttons button:first-child {
+  border: 1px solid white;
+  background: transparent;
+}
+
+.registration-buttons button:first-child:hover {
+  background: white;
+  color: #34495a;
+}
+
+.student-dashboard {
+  width: 100%;
+}
+
+.student-dashboard h1 {
+  color: #173b63;
+  text-align: left;
+  font-size: 48px;
+  margin-bottom: 5px;
+}
+
+.welcome-text {
+  color: #5d6670;
+  font-size: 24px;
+  margin-top: 0;
+}
+
+.student-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin: 35px 0 42px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 145px;
+  padding: 26px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 12px;
+  background: #d9f4f8;
+  color: #075783;
+  font-size: 42px;
+}
+
+.stat-card h3 {
+  margin: 0 0 8px;
+  color: #4c5b6b;
+  font-size: 22px;
+}
+
+.stat-card strong {
+  color: #0795cf;
+  font-size: 48px;
+}
+
+.available-title {
+  color: #123d73;
+  font-size: 38px;
+  margin-bottom: 24px;
+}
+
+.student-quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.student-quiz-card {
+  min-height: 260px;
+  padding: 28px 34px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.student-quiz-card h3 {
+  margin-top: 0;
+  color: #12385d;
+  font-size: 30px;
+}
+
+.student-quiz-card p {
+  color: #4f565d;
+  font-size: 20px;
+}
+
+.student-quiz-card button {
+  margin-top: 12px;
+  padding: 14px 34px;
+  background: #08a6dc;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.student-quiz-card button:hover {
+  background: #078bb8;
+}
+
+@media (max-width: 900px) {
+  .student-stats,
+  .student-quiz-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-dashboard h1 {
+    font-size: 38px;
+  }
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #eaf3fc;
+}
+
+.dashboard-page .navbar {
+  width: 100%;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  padding: 22px 45px;
+  background: #294d6d;
+  color: white;
+}
+
+.dashboard-page .navbar h2 {
+  margin: 0;
+  color: white;
+  font-size: 34px;
+}
+
+.dashboard-content {
+  width: 100%;
+  padding: 0 80px;
+  margin: 45px auto;
+}
+.student-dashboard {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-logout {
+  background: #ed5658;
+  font-weight: bold;
+}
+
+.navbar-logout:hover {
+  background: #c83f42;
+}
+
+.professor-dashboard {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.professor-dashboard h1 {
+  color: #173b63;
+  text-align: left;
+  font-size: 48px;
+  margin: 0 0 5px;
+}
+
+.professor-tools-title {
+  margin-top: 45px;
+  color: #123d73;
+  font-size: 38px;
+}
+
+.dashboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.dashboard-actions button {
+  padding: 16px 28px;
+  background: #08a6dc;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.dashboard-actions button:hover {
+  background: #078bb8;
+}
+
+@media (max-width: 900px) {
+  .professor-dashboard h1 {
+    font-size: 38px;
+  }
+
+  .dashboard-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.professor-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 25px;
+}
+
+.professor-tool-card {
+  min-height: 250px;
+  padding: 28px 34px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.professor-tool-card h3 {
+  margin-top: 0;
+  color: #12385d;
+  font-size: 28px;
+}
+
+.professor-tool-card p {
+  min-height: 55px;
+  color: #4f565d;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.professor-tool-card button {
+  margin-top: 15px;
+  padding: 14px 24px;
+  background: #08a6dc;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.professor-tool-card button:hover {
+  background: #078bb8;
+}
+
+@media (max-width: 1000px) {
+  .professor-tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.professor-page {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.back-button {
+  margin-bottom: 25px;
+  background: #294d6d;
+}
+
+.professor-page h1 {
+  color: #173b63;
+  text-align: left;
+  font-size: 48px;
+}
+
+.professor-quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-top: 30px;
+}
+
+.professor-quiz-card {
+  padding: 28px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.professor-quiz-card h2 {
+  color: #12385d;
+}
+
+.professor-quiz-card p {
+  color: #4f565d;
+  font-size: 18px;
+}
+
+.professor-quiz-card button {
+  margin-top: 15px;
+  background: #08a6dc;
+  font-weight: bold;
+}
+
+.results-quiz-title {
+  color: #4f5c69;
+}
+
+.results-table-container {
+  margin-top: 30px;
+  overflow-x: auto;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.results-table th,
+.results-table td {
+  padding: 18px;
+  border-bottom: 1px solid #dce3e8;
+  text-align: left;
+}
+
+.results-table th {
+  background: #294d6d;
+  color: white;
+}
+
+.results-table td {
+  color: #40515f;
+}
+
+@media (max-width: 900px) {
+  .professor-quiz-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .professor-page h1 {
+    font-size: 38px;
+  }
+}
+
+.create-quiz-page {
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.create-quiz-page h1 {
+  color: #173b63;
+  text-align: left;
+  font-size: 48px;
+  margin-bottom: 30px;
+}
+
+.create-quiz-form {
+  width: 100%;
+}
+
+.question-form {
+  margin-top: 30px;
+  padding: 28px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.question-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.question-heading h2 {
+  color: #173b63;
+}
+
+.remove-question-button {
+  background: #ed5658;
+}
+
+.remove-question-button:hover {
+  background: #c83f42;
+}
+
+.create-quiz-actions {
+  margin-top: 30px;
+}
+
+.add-question-button {
+  background: #294d6d;
+  color: white;
+  font-weight: bold;
+}
+
+.add-question-button:hover {
+  background: #1d3850;
+}
+
+.submit-cancel-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.cancel-button {
+  background: #6c757d;
+  color: white;
+}
+
+.cancel-button:hover {
+  background: #545b62;
+}
+
+.submit-quiz-button {
+  background: #08a6dc;
+  color: white;
+  font-weight: bold;
+}
+
+.submit-quiz-button:hover {
+  background: #078bb8;
+}
+
+.submit-quiz-button:disabled {
+  background: #8ebdca;
+  color: white;
+}
+
+@media (max-width: 700px) {
+  .create-quiz-page h1 {
+    font-size: 38px;
+  }
+
+  .submit-cancel-buttons {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 12px;
+  }
+}
+
+.quiz-taking-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.quiz-taking-page h1 {
+  color: #173b63;
+  text-align: left;
+  font-size: 46px;
+  margin-top: 25px;
+}
+
+.quiz-description {
+  color: #5d6670;
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.taking-question-card {
+  margin: 25px 0;
+  padding: 28px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.taking-question-card h2 {
+  color: #173b63;
+  margin-top: 0;
+}
+
+.answer-option {
+  display: block;
+  margin: 16px 0;
+  padding: 15px;
+  border-radius: 8px;
+  background: #f1f7fb;
+  color: #34495a;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.answer-option:hover {
+  background: #dff3fa;
+}
+
+.answer-option input {
+  width: auto;
+  margin-right: 12px;
+}
+
+.submit-quiz-button {
+  margin-top: 20px;
+  background: #08a6dc;
+  font-weight: bold;
+}
+
+.quiz-result-card {
+  padding: 45px;
+  text-align: center;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.quiz-result-card h1 {
+  text-align: center;
+}
+
+.quiz-score {
+  color: #0795cf;
+  font-size: 32px;
+  font-weight: bold;
 }
