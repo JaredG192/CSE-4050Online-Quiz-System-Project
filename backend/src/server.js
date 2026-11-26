@@ -92,6 +92,53 @@ app.post("/api/login", async (req, res) => {
 // Quiz routes
 app.use("/api/quizzes", quizRoutes);
 
+app.post("/api/register", async (req, res) => {
+  const { email, password, role } = req.body;
+
+  if (!email || !password || !role) {
+    return res.status(400).json({
+      message: "Email, password, and role are required.",
+    });
+  }
+
+  if (!["student", "professor"].includes(role)) {
+    return res.status(400).json({
+      message: "Role must be student or professor.",
+    });
+  }
+
+  try {
+    const [existingUsers] = await pool.execute(
+      "SELECT id FROM users WHERE email = ?",
+      [email]
+    );
+
+    if (existingUsers.length > 0) {
+      return res.status(409).json({
+        message: "An account with that email already exists.",
+      });
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    await pool.execute(
+      `INSERT INTO users (email, password_hash, role)
+       VALUES (?, ?, ?)`,
+      [email, passwordHash, role]
+    );
+
+    res.status(201).json({
+      message: "Account created successfully.",
+    });
+  } catch (error) {
+    console.error("Registration error:", error);
+
+    res.status(500).json({
+      message: "Server error during registration.",
+    });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Backend running at http://localhost:${PORT}`);
 });
